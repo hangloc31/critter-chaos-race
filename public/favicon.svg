@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Soft pastel rounded badge -->
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="#fef3c7" stroke="#3d2314" stroke-width="3"/>
+  <!-- Cute tiny crown on top -->
+  <path d="M23 14 L26 7 L32 11 L38 7 L41 14 Z" fill="#facc15" stroke="#3d2314" stroke-width="2.4" stroke-linejoin="round"/>
+  <!-- Back & front ears -->
+  <ellipse cx="20" cy="21" rx="5.5" ry="5" transform="rotate(-25 20 21)" fill="#8d624d" stroke="#3d2314" stroke-width="2.6"/>
+  <ellipse cx="44" cy="21" rx="5.5" ry="5" transform="rotate(25 44 21)" fill="#8d624d" stroke="#3d2314" stroke-width="2.6"/>
+  <!-- Chubby mochi Capybara head -->
+  <path d="M14 40 C13 26, 20 17, 32 17 C44 17, 51 26, 50 40 C49 51, 43 55, 32 55 C21 55, 15 51, 14 40 Z" fill="#e5b98e" stroke="#3d2314" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Rosy blush cheeks -->
+  <ellipse cx="20.5" cy="39" rx="4.8" ry="3" fill="#f48680" opacity="0.58"/>
+  <ellipse cx="43.5" cy="39" rx="4.8" ry="3" fill="#f48680" opacity="0.58"/>
+  <!-- Iconic unbothered dash eyes -->
+  <line x1="18" y1="33" x2="25" y2="33" stroke="#3d2314" stroke-width="3.2" stroke-linecap="round"/>
+  <line x1="39" y1="33" x2="46" y2="33" stroke="#3d2314" stroke-width="3.2" stroke-linecap="round"/>
+  <!-- Soft cocoa snout -->
+  <rect x="24" y="34" width="16" height="15" rx="7" fill="#9c715b"/>
+  <!-- Nostrils & upside-down Y mouth -->
+  <ellipse cx="29" cy="38.5" rx="1.6" ry="1" transform="rotate(20 29 38.5)" fill="#3d2314"/>
+  <ellipse cx="35" cy="38.5" rx="1.6" ry="1" transform="rotate(-20 35 38.5)" fill="#3d2314"/>
+  <path d="M32 40 L32 45 M32 45 L29.5 47.2 M32 45 L34.5 47.2" stroke="#3d2314" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+</svg>
