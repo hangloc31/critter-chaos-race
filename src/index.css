@@ -13,7 +13,7 @@
 }
 
 .font-display {
-  font-family: 'Fredoka', 'Be Vietnam Pro', system-ui, sans-serif;
+  font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
 }
 
 @keyframes pop-in {

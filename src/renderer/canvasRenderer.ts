@@ -1,6 +1,7 @@
 import { TRACK_LENGTH } from '../engine/raceEngine';
 import type { Racer, ThemeMode } from '../types/race';
 import { drawCritter } from './critterSprites';
+import { drawFinishCbLandmark, drawStreetParallax } from './sceneryRenderer';
 
 interface Particle {
   x: number;
@@ -31,7 +32,7 @@ export class CanvasRenderer {
   ): void {
     ctx.clearRect(0, 0, width, height);
 
-    const skyHeight = Math.max(115, height * 0.25);
+    const skyHeight = Math.max(138, height * 0.28);
     const minimapBarHeight = 44;
     const trackTop = skyHeight;
     const trackBottom = height - minimapBarHeight;
@@ -148,13 +149,13 @@ export class CanvasRenderer {
         ctx.fill();
       }
 
-      // Rolling pastel sage hills
+      // Rolling pastel sage hills behind the street
       ctx.fillStyle = '#c4e8c2';
       ctx.beginPath();
       ctx.moveTo(0, skyHeight);
       for (let x = 0; x <= width + 60; x += 48) {
         const y =
-          skyHeight - 16 + Math.sin((x + scrollPx * 0.25) * 0.012) * 11;
+          skyHeight - 24 + Math.sin((x + scrollPx * 0.22) * 0.012) * 11;
         ctx.lineTo(x, y);
       }
       ctx.lineTo(width, skyHeight + 8);
@@ -162,16 +163,19 @@ export class CanvasRenderer {
       ctx.closePath();
       ctx.fill();
 
-      // Cute wooden fence
+      // Pastel neighborhood houses & CB Centres campuses along the skyline!
+      drawStreetParallax(ctx, width, skyHeight - 4, scrollPx, theme);
+
+      // Cute low wooden fence in front of street
       const fenceSpacing = 54;
-      const fenceOff = -((scrollPx * 0.6) % fenceSpacing);
+      const fenceOff = -((scrollPx * 0.65) % fenceSpacing);
       ctx.fillStyle = '#fffbeb';
       ctx.strokeStyle = '#d6bfa0';
-      ctx.lineWidth = 1.4;
-      ctx.fillRect(0, skyHeight - 13, width, 4);
+      ctx.lineWidth = 1.3;
+      ctx.fillRect(0, skyHeight - 9, width, 3.5);
       for (let x = fenceOff; x < width + fenceSpacing; x += fenceSpacing) {
         ctx.beginPath();
-        ctx.roundRect(x, skyHeight - 24, 9, 24, 3);
+        ctx.roundRect(x, skyHeight - 17, 7, 17, 2.5);
         ctx.fill();
         ctx.stroke();
       }
@@ -220,6 +224,9 @@ export class CanvasRenderer {
         ctx.fillRect(sx, sy, 2.2, 2.2);
       }
       ctx.globalAlpha = 1;
+
+      // Cozy lit night street with pastel houses & CB Centres campuses!
+      drawStreetParallax(ctx, width, skyHeight - 2, scrollPx, theme);
 
       // Dark night track
       const trackGrad = ctx.createLinearGradient(0, trackTop, 0, height);
@@ -279,8 +286,11 @@ export class CanvasRenderer {
       ctx.fillText(m.label, mx, trackTop + 22);
     }
 
-    // Checkered Finish Line at TRACK_LENGTH!
+    // Checkered Finish Line + Grand CB Centres Flagship Campus at TRACK_LENGTH!
     const finishX = worldToScreenX(TRACK_LENGTH);
+    if (finishX > -220 && finishX < width + 180) {
+      drawFinishCbLandmark(ctx, finishX, trackTop - 2, theme);
+    }
     if (finishX > -40 && finishX < width + 60) {
       const sq = 12;
       const rows = Math.ceil(trackHeight / sq);

@@ -136,7 +136,7 @@ export function shuffleList<T>(items: T[]): T[] {
 
 export function formatRankingsText(rankings: Racer[]): string {
   const medals = ['🥇', '🥈', '🥉'];
-  const header = `🏆 KẾT QUẢ ĐƯỜNG ĐUA THÚ LẦY (${rankings.length} thí sinh)\n`;
+  const header = `🏆 KẾT QUẢ ĐƯỜNG ĐUA CB (${rankings.length} thí sinh)\n`;
   const lines = rankings.map((r, idx) => {
     const prefix = idx < 3 ? medals[idx] : `#${idx + 1}`;
     return `${prefix} ${r.name}`;
